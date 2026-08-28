@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejamento Operacional · AB</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== "undefined") {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+  </script>
+</head>
+<body>
+
+  <header class="no-print">
+    <div class="header-inner">
+      <div class="logo-ab"><span>AB</span></div>
+      <div class="header-text">
+        <h1>Planejamento Operacional</h1>
+        <p>Análise e comparação de planos · GTU & TUSE</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs no-print">
+    <button class="tab-btn active" data-tab="analise">Analisar planejamento</button>
+    <button class="tab-btn" data-tab="comparar">Comparar</button>
+  </div>
+
+  <div class="container">
+
+    <!-- ===== ANALISAR ===== -->
+    <div id="panel-analise" class="tab-panel active no-print">
+      <div class="card">
+        <h2>1. Carregar arquivos</h2>
+        <p class="hint" style="margin-bottom:10px">
+          Pode selecionar <strong>vários arquivos</strong> (PDF do GTU + PDF do TUSE). Aceita PDF, Excel e ODS.
+        </p>
+        <div class="file-box">
+          <input type="file" id="fileAnalise" accept=".pdf,.xlsx,.xls,.ods" multiple>
+          <span id="statusArquivos" class="hint">Nenhum arquivo selecionado</span>
+        </div>
+        <div id="listaArquivos" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Filtros</h2>
+        <div class="controls">
+          <div>
+            <label>Tipo de dia</label>
+            <select id="tipoAnalise">
+              <option>DU</option>
+              <option>SÁBADO</option>
+              <option>DOMINGO</option>
+              <option>FACULTATIVO</option>
+            </select>
+          </div>
+          <div>
+            <label>Grupo</label>
+            <select id="filtroGrupo">
+              <option value="TODOS">Todos (GTU + TUSE)</option>
+              <option value="GTU">Só GTU</option>
+              <option value="TUSE">Só TUSE</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end">
+            <button id="btnAnalisar">Analisar</button>
+            <button id="btnLimparAnalise" class="secondary">Limpar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Resumo</h2>
+        <div id="resumoAnalise"><p class="hint">Carregue os arquivos e clique em Analisar.</p></div>
+      </div>
+
+      <div class="card">
+        <h2>Linhas do planejamento</h2>
+        <div id="listaLinhas"><p class="hint">Clique na seta para ver as faixas.</p></div>
+      </div>
+    </div>
+
+    <!-- ===== COMPARAR ===== -->
+    <div id="panel-comparar" class="tab-panel">
+
+      <div class="card no-print">
+        <h2>1. Tipo e grupo</h2>
+        <div class="controls">
+          <div>
+            <label>Tipo de dia</label>
+            <select id="tipoComparar">
+              <option>DU</option>
+              <option>SÁBADO</option>
+              <option>DOMINGO</option>
+              <option>FACULTATIVO</option>
+            </select>
+          </div>
+          <div>
+            <label>Grupo</label>
+            <select id="filtroGrupoComp">
+              <option value="TODOS">Todos (GTU + TUSE)</option>
+              <option value="GTU">Só GTU</option>
+              <option value="TUSE">Só TUSE</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end">
+            <button id="btnComparar">Comparar</button>
+            <button id="btnLimparComp" class="secondary">Limpar</button>
+            <button id="btnPdfComp" class="secondary">Salvar PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>2. Arquivos</h2>
+        <div class="grid-2">
+          <div>
+            <label>Planejamento anterior</label>
+            <div class="file-box">
+              <input type="file" id="fileAnteriorComp" accept=".pdf,.xlsx,.xls,.ods" multiple>
+              <span id="statusAnterior" class="hint">Nenhum arquivo</span>
+            </div>
+            <div id="chipsAnterior" style="margin-top:6px"></div>
+          </div>
+          <div>
+            <label>Planejamento atual</label>
+            <div class="file-box">
+              <input type="file" id="fileAtualComp" accept=".pdf,.xlsx,.xls,.ods" multiple>
+              <span id="statusAtual" class="hint">Nenhum arquivo</span>
+            </div>
+            <div id="chipsAtual" style="margin-top:6px"></div>
+          </div>
+        </div>
+        <p class="hint">Pode subir vários PDFs de cada lado (ex.: GTU + TUSE).</p>
+      </div>
+
+      <div class="card no-print">
+        <h2>Resumo</h2>
+        <div class="summary">
+          <div class="metric"><span>Linhas</span><b id="cTotal">0</b></div>
+          <div class="metric"><span>Sem alteração</span><b id="cIgual" class="good">0</b></div>
+          <div class="metric"><span>Alteradas</span><b id="cAlterada" class="bad">0</b></div>
+          <div class="metric"><span>Incluídas</span><b id="cIncluida" class="good">0</b></div>
+          <div class="metric"><span>Excluídas</span><b id="cExcluida" class="warn">0</b></div>
+        </div>
+        <div class="summary" style="margin-top:10px">
+          <div class="metric"><span>Partidas ant.</span><b id="cPartAnt">0</b></div>
+          <div class="metric"><span>Partidas atual</span><b id="cPartAtu">0</b></div>
+          <div class="metric"><span>Dif. partidas</span><b id="cDifPart">0</b></div>
+          <div class="metric"><span>KM anterior</span><b id="cKmAnt">0,00</b></div>
+          <div class="metric"><span>KM atual</span><b id="cKmAtu">0,00</b></div>
+        </div>
+      </div>
+
+      <!-- Somente alterações (sai no PDF) -->
+      <div class="card" id="cardAlt">
+        <div class="print-header"><strong>AB</strong> — Somente alterações</div>
+        <h2>Somente alterações</h2>
+        <div id="msgAlt" class="hint">Faça uma comparação para ver as alterações.</div>
+        <div id="infoPdfComp" class="hint" style="margin-bottom:8px"></div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr>
+                <th>Serviço</th>
+                <th>Lote / Vista</th>
+                <th>Sentido</th>
+                <th>KM ant.</th>
+                <th>KM atual</th>
+                <th>Dif. KM (viagem)</th>
+                <th>Part. ant.</th>
+                <th>Part. atual</th>
+                <th>Dif. Part.</th>
+                <th>Dif. KM total</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="resultadoAlt"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>Relatório completo</h2>
+        <div id="msgComp" class="hint">Faça uma comparação para gerar o relatório.</div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead>
+              <tr>
+                <th>Serviço</th>
+                <th>Lote / Vista</th>
+                <th>Sentido</th>
+                <th>KM ant.</th>
+                <th>KM atual</th>
+                <th>Dif. KM (viagem)</th>
+                <th>Part. ant.</th>
+                <th>Part. atual</th>
+                <th>Dif. Part.</th>
+                <th>Dif. KM total</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody id="resultadoComp"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="no-print">Desenvolvido por Alessandro Brito · AB</footer>
+
+  <script src="js/global.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/analise.js"></script>
+  <script src="js/comparador.js"></script>
+  <script>
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

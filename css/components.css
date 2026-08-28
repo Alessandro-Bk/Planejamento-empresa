@@ -1,0 +1,170 @@
+header {
+  background: var(--header-bg);
+  color: #fff;
+  padding: 22px 24px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logo-ab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(145deg, #0a2a6b, #1e5fd4);
+  border-radius: 13px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(15, 60, 150, 0.35);
+  border: 2px solid #2b6ef0;
+}
+
+.logo-ab span {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -1px;
+  color: #fff;
+}
+
+.header-text h1 { margin: 0 0 6px; font-size: 22px; }
+.header-text p { margin: 0; color: #cbd5df; font-size: 13px; }
+
+/* Abas */
+.tabs {
+  display: flex;
+  gap: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.card h2 { font-size: 17px; margin: 0 0 12px; }
+
+label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 13px; }
+
+.hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+button, .btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+}
+
+button.secondary, .btn.secondary {
+  background: #e9eef3;
+  color: var(--text);
+}
+
+select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.file-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+
+.file-box input[type="file"] { font-size: 13px; }
+
+.chip-arquivo {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin: 2px 4px 2px 0;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+}
+
+.metric b { display: block; font-size: 20px; margin-top: 4px; }
+.metric span { font-size: 11px; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.badge.grupo-gtu { background: #dbeafe; color: #1e40af; }
+.badge.grupo-tuse { background: #ede9fe; color: #5b21b6; }
+
+.btn-expand {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0 6px 0 0;
+  color: var(--accent);
+}
